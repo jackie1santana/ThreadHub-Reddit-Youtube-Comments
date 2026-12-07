@@ -1,21 +1,25 @@
-# react-ts-auth-webpack-eslint-express-# Reddit-Style Comment Thread Application
+# ThreadHub
 
-## Description
-This application replicates a Reddit-style comment thread with parent-child relationships. The structure allows for comments and replies, where the parent ID of null identifies a root comment, and any ID that matches the parent's ID is recognized as a child comment. The data structure allows for complex nesting and recursion up to a maximum depth of 10 levels.
+A React and TypeScript portfolio demo of a Reddit-style discussion, with nested replies, branch collapse, and create, edit, and delete actions.
 
-## Technologies
-- **TypeScript**: Used for static typing to ensure code reliability.
-- **React**: Utilized for building the UI components.
-- **ESLint**: Integrated for code linting and maintaining code quality.
-- **Webpack**: Responsible for bundling the application.
+## Run the demo
 
-## Features
-- **CRUD Operations**: Complete Create, Read, Update, Delete functionality for comments.
-- **Recursive Structure**: A tree structure enabling recursive nesting of comments.
-- **Parent-Child Relationship**: Implementation of parent-child relations between comments.
-- **Max Recursion Limit**: Recursive nesting with a limit of 10 levels for efficiency.
+```sh
+cd client
+npm ci
+npm run dev-server
+```
 
-## Usage
-After starting the application, users can create comments, reply to existing comments, and explore the nested comment structure. The application showcases complex logic and an understanding of recursion and tree structures.
+To build the static site, run `npm run build-prod` from `client`. The output is `client/prod`. For a Netlify project connected to this repo, use `client` as the base directory, `npm run build-prod` as the build command, and `prod` as the publish directory.
 
+## Behavior
 
+- A bundled movie discussion is available without an account or API.
+- Your new comments and replies are saved only in the current browser. Other visitors cannot see them. When browser storage is unavailable, posting still works until the page reloads.
+- Replies can nest four levels below the root. Deleting your own comment leaves a placeholder only when needed to preserve its replies.
+- The display groups comments by parent once each time the list changes, instead of traversing the entire comment tree for every rendered reply.
+- The archived comment and server components are not imported by the public demo.
+
+## Tests
+
+Run `npm test -- --runInBand` from `client`.
